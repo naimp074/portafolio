@@ -1,0 +1,344 @@
+/* Animaciones de entrada al cargar la página - Estilo Animista */
+
+/* Navegación */
+.nav-animated {
+  animation: slideInDown 0.8s ease-out;
+}
+
+.logo-animated {
+  animation: fadeInLeft 0.8s ease-out 0.2s both;
+}
+
+.nav-links-animated {
+  animation: fadeInRight 0.8s ease-out 0.3s both;
+}
+
+.nav-link-item {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Hero Section - Simplificado para garantizar visibilidad */
+.hero-animated {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.badge-animated {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Animación de saludo para la mano */
+.waving-hand {
+  display: inline-block;
+  animation: wave 1.5s ease-in-out infinite;
+  transform-origin: 70% 70%;
+}
+
+@keyframes wave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  10%, 30% {
+    transform: rotate(-20deg);
+  }
+  20% {
+    transform: rotate(20deg);
+  }
+  40% {
+    transform: rotate(10deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+  60% {
+    transform: rotate(5deg);
+  }
+  70% {
+    transform: rotate(-5deg);
+  }
+  80% {
+    transform: rotate(0deg);
+  }
+}
+
+.title-animated {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.title-line-1 {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.title-line-2 {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.description-animated {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.buttons-animated {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.btn-primary-animated {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.btn-secondary-animated {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Secciones - Simplificado para garantizar visibilidad */
+.section-animated {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.skill-card-animated {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.project-card-animated {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.form-animated {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.footer-animated {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Keyframes - Animaciones estilo Animista */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Estilos base */
+.app {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  background: #0f0f1a;
+  color: #ffffff;
+}
+
+.app > * {
+  position: relative;
+  z-index: 10;
+}
+
+/* Asegurar que el contenido principal y las secciones sean visibles */
+.app main,
+.section-transition {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Transiciones entre secciones */
+.section-transition {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+/* Efectos de overlay durante transiciones */
+.section-transition::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(99, 102, 241, 0.05) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: -1;
+}
+
+.section-transition:hover::before {
+  opacity: 1;
+}
+
+/* Sección habilidades: permitir que el hover de las tarjetas inferiores se vea */
+.skills-section {
+  overflow: visible;
+}
+.skills-section .skill-card-animated {
+  isolation: isolate;
+}
+
+/* Mejoras para las tarjetas con transiciones */
+.skill-card-animated,
+.project-card-animated {
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Smooth scroll mejorado */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+/* Efecto de parallax sutil en las secciones */
+.section-transition {
+  transition: transform 0.3s ease-out;
+}
+
+/* Animación de entrada mejorada para elementos hijos */
+.section-transition > * {
+  animation-fill-mode: both;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-links-animated {
+    display: none;
+  }
+  
+  .title-animated {
+    font-size: clamp(2rem, 6vw, 4rem);
+  }
+
+  .section-transition {
+    padding: 4rem 1rem !important;
+  }
+}
