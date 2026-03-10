@@ -61,22 +61,34 @@ function ProjectsSection() {
             {project.images && project.images.length > 0 ? (
               <ImageCarousel images={project.images} title={project.title} delay={i * 0.15 + 0.2} />
             ) : project.image ? (
-              <motion.img
-                src={project.image}
-                alt={`Captura del proyecto ${project.title}`}
+              <motion.div
                 style={{
                   width: '100%',
-                  height: '200px',
-                  objectFit: 'cover',
+                  height: '220px',
                   borderRadius: '15px',
                   marginBottom: '1.5rem',
-                  border: '1px solid rgba(99, 102, 241, 0.2)'
+                  border: '1px solid rgba(99, 102, 241, 0.2)',
+                  overflow: 'hidden',
+                  background: 'rgba(30, 41, 59, 0.6)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
                 }}
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.15 + 0.2 }}
-              />
+              >
+                <img
+                  src={project.image}
+                  alt={`Captura del proyecto ${project.title}`}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'contain'
+                  }}
+                />
+              </motion.div>
             ) : null}
             <h3 style={{ fontSize: '1.5rem', color: '#ffffff', marginBottom: '1rem' }}>
               {project.title}
@@ -140,6 +152,41 @@ function ProjectsSection() {
                   <polyline points="22 4 12 14.01 9 11.01"></polyline>
                 </svg>
                 <span>Vendido</span>
+              </motion.div>
+            ) : project.inProgress ? (
+              <motion.div
+                style={{
+                  marginTop: '1.5rem',
+                  padding: '0.75rem 1.5rem',
+                  background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
+                  color: 'white',
+                  borderRadius: '12px',
+                  fontSize: '0.95rem',
+                  fontWeight: 600,
+                  textAlign: 'center',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.5rem'
+                }}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.15 + 0.4 }}
+              >
+                <span
+                  style={{
+                    display: 'inline-block',
+                    width: '14px',
+                    height: '14px',
+                    border: '2px solid rgba(255,255,255,0.4)',
+                    borderTopColor: 'white',
+                    borderRadius: '50%',
+                    animation: 'spin 0.8s linear infinite'
+                  }}
+                  aria-hidden="true"
+                />
+                <span>En proceso</span>
               </motion.div>
             ) : project.link ? (
               <motion.a

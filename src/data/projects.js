@@ -37,5 +37,12 @@ export const projects = [
     image: '/sistema para ferreteria.png',
     features: ['Panel de administración', 'Gestión de empleados', 'Sistema completo'],
     sold: true
+  },
+  {
+    title: 'Sistema de Forrajería',
+    desc: 'Sistema de gestión para negocio de forrajes y alimentos para animales. Control de inventario, ventas y administración del local.',
+    image: '/sistema para forrajeria .png',
+    features: ['Gestión de inventario', 'Control de ventas', 'Panel de administración', 'Sistema completo'],
+    inProgress: true
   }
 ]

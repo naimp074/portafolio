@@ -78,3 +78,10 @@ code {
   background: var(--primary-color);
   color: white;
 }
+
+/* Animación de carga (bolita girando) */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
